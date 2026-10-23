@@ -54,7 +54,7 @@ researcher's tool, not a locally implemented WPA2 exploit.
 | BIND 9 / `dig` | Historical authoritative/resolver and DNSSEC lab |
 | hostapd / dnsmasq | Historical AP and DHCP/DNS configuration |
 | Wireshark / tcpdump | Historical packet collection and inspection |
-| `unittest` / GitHub Actions | Proposed automated offline checks |
+| `unittest` / GitHub Actions | Automated offline checks |
 
 Scapy is pinned to the version executed during this review. Historical VM/package
 versions are not completely recorded; the DNSSEC screenshot shows a `dig` 9.18.39
@@ -171,9 +171,8 @@ Read the [review corrections](docs/REVIEW.md) alongside the historical conclusio
 
 Run `python tools/offline.py test` and `python -m compileall -q DNS-project tools tests`
 before proposing changes. Keep new observations separate from historical evidence;
-never record real credentials in fixtures or captures. The proposed workflow runs
-these offline checks and a known-advisory dependency audit with read-only repository permissions. Hosted Actions have
-not been executed from this environment.
+never record real credentials in fixtures or captures. The configured workflow runs
+these offline checks and a known-advisory dependency audit with read-only repository permissions. For hosted results, inspect the latest GitHub Actions run on the review branch.
 
 Highest-value follow-ups are recovering sanitized BIND configurations, recording a
 complete isolated DNSSEC reproduction, and rerunning the KRACK client test with
