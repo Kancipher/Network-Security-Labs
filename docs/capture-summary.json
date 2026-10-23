@@ -1,0 +1,30 @@
+[
+  {
+    "file": "evil-twin-demo.pcap",
+    "sha256": "7b72afa0ddba41459cc561edfc1df7183cb7e35b37616f91e0d0fbccca0a3d19",
+    "linktype": 1,
+    "packets": 1367,
+    "captured_bytes": 186478,
+    "dns_queries": 541,
+    "dns_replies": 519,
+    "dhcp_packets": 21,
+    "eapol_packets": 0,
+    "tcp_port_80_packets": 76,
+    "tcp_port_443_packets": 39,
+    "truncated_packets": 0
+  },
+  {
+    "file": "evil-twin-lab-capture.pcap",
+    "sha256": "26b410a933fc35313b57767f6250b7fba9bb83a74944971e24594fae1ae9d593",
+    "linktype": 1,
+    "packets": 421,
+    "captured_bytes": 39323,
+    "dns_queries": 148,
+    "dns_replies": 148,
+    "dhcp_packets": 0,
+    "eapol_packets": 0,
+    "tcp_port_80_packets": 113,
+    "tcp_port_443_packets": 0,
+    "truncated_packets": 0
+  }
+]
