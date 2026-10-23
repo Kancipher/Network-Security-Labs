@@ -55,7 +55,7 @@ publication; its main strengths are packet analysis, DNS trust and honest eviden
 Suggested description: “DNS and Wi-Fi security course labs with Scapy regression
 tests, offline packet evidence, and documented DNSSEC/KRACK validation limits.”
 Suggested topics: network-security, dns, dnssec, wireshark, scapy, packet-analysis,
-cybersecurity-lab. Repository metadata has not been changed remotely.
+cybersecurity-lab. These values describe the standalone portfolio copy; the original fork is untouched.
 
 Future work: recover BIND files; record exact VM/tool versions; a signed-zone
 positive/negative validation experiment; full KRACK logs and patched comparator;

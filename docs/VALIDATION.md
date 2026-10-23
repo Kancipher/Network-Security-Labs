@@ -23,8 +23,9 @@ capture; `notwww.target.local.` matched; AAAA questions matched; UDP port 999
 matched; and a missing question raised IndexError. Those cases are now rejected
 or handled without capture side effects.
 
-GitHub Actions YAML is provided but a hosted workflow run has not been observed.
-Do not describe a green CI badge or a successful remote build based on local tests.
+The local record above was prepared before repository publication. Hosted checks
+run independently after import; inspect the latest GitHub Actions run and PR checks.
+A local test pass alone does not establish a successful remote build.
 
 ## Dependency advisory check
 

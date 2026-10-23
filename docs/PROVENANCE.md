@@ -23,4 +23,3 @@
 
 GitHub identifies the original repository as a fork of `AhmedAbdeen7/Netsec-Project`.
 A standalone portfolio copy must retain that relationship in its documentation.
-  
