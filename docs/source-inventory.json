@@ -1,0 +1,137 @@
+{
+  "source_archive": "Netsec-Project-main.zip",
+  "files": [
+    {
+      "path": "DNS-project/DNS_report.pdf",
+      "source_sha256": "f89b9f0bd5aec7776dfc9e86f32bfdece261eaca842c03f25d5eb4e1f49aa5c1",
+      "coverage": "reviewed",
+      "note": "Full extracted text and page-sheet visual review; historical evidence"
+    },
+    {
+      "path": "DNS-project/attack_script.py",
+      "source_sha256": "c9dc7542700ea4fb19276d0efe40c5dc4161ec1ce0a0c2e97ba8b83a7552673d",
+      "coverage": "reviewed",
+      "note": "Full text read and relevant baseline behavior probed with network mocked"
+    },
+    {
+      "path": "DNS-project/screenshots/attacker_capturingttraffic.png",
+      "source_sha256": "ad0b490e49c8535a6b373d8689e33a88327cc3581d3460a234671970707a607b",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "DNS-project/screenshots/attackerfakewebpage.png",
+      "source_sha256": "761d48762776500547c9444e391f7cde5600af19f6983c73c2227e2797486d0a",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "DNS-project/screenshots/dnssec_activated.png",
+      "source_sha256": "fd69df9343a47379cf14922d8785c0867d269b3727bb0e65e21d513b0310252c",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "DNS-project/screenshots/legitimateserverwebsite.png",
+      "source_sha256": "b43e731d01ed52ebb39ffeb58010c25ea07eebd4d13db3d69707700f4ec952a5",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "DNS-project/screenshots/originalquery.png",
+      "source_sha256": "6decfcb47b7e43de23c777d90ec21fce43d34aeffe1c9c6c5b1cd5ad40fcc313",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "DNS-project/screenshots/poisonedCache.png",
+      "source_sha256": "56331f797c5c77e25d79d7c15d97e8ec5e90643b7656a66cb88d475114693bb1",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "DNS-project/screenshots/reply_beforeattack.png",
+      "source_sha256": "fd18b36072c259af05f52f20963702968c78604b2164691c8e3007a88ad78239",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "DNS-project/screenshots/replyafterDNSSEC.png",
+      "source_sha256": "e6bc3383c0993231eba524f7e155a78cb6568e70575614398eb42d0ce150e78b",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "DNS-project/screenshots/replyafterattack.png",
+      "source_sha256": "8ae3df9d14e33b8cd662de0d53b850a0a38b62607aeca8af3981c27b671b2366",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "DNS-project/screenshots/resolver'sreply.png",
+      "source_sha256": "4c325e2a42c60f2759b2bd121680dce15d5c8d6ec51aade6549b1e2e954519ba",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "DNS-project/screenshots/spoofedreply.png",
+      "source_sha256": "3a2064ca725b290b8ce3b7ec6a3be756f8446c16bdc851e2171d7df04babf00c",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "EvilTwin-project/Eviltwin_report.pdf",
+      "source_sha256": "b9c3f0fb75e440efa95ba3fefddf52c6dac7e9215b60bf3802da6277ee4d94f8",
+      "coverage": "reviewed",
+      "note": "Full extracted text and page-sheet visual review; historical evidence"
+    },
+    {
+      "path": "EvilTwin-project/Setup/dnsmasq-evil-twin-lab.conf",
+      "source_sha256": "a287a30f6c3671631768424458748a562c5b37450d6b28fe7a5d83c64590f285",
+      "coverage": "reviewed",
+      "note": "Full text read and relevant baseline behavior probed with network mocked"
+    },
+    {
+      "path": "EvilTwin-project/Setup/hostapd.conf",
+      "source_sha256": "d1ee504e2f7a1e8566cca29270cc19c30368cad19c9090865896229b4ad63e5c",
+      "coverage": "reviewed",
+      "note": "Full text read and relevant baseline behavior probed with network mocked"
+    },
+    {
+      "path": "EvilTwin-project/Wireshark/evil-twin-demo.pcap",
+      "source_sha256": "7b72afa0ddba41459cc561edfc1df7183cb7e35b37616f91e0d0fbccca0a3d19",
+      "coverage": "reviewed",
+      "note": "Offline Ethernet decoding and aggregate analysis"
+    },
+    {
+      "path": "EvilTwin-project/Wireshark/evil-twin-lab-capture.pcap",
+      "source_sha256": "26b410a933fc35313b57767f6250b7fba9bb83a74944971e24594fae1ae9d593",
+      "coverage": "reviewed",
+      "note": "Offline Ethernet decoding and aggregate analysis"
+    },
+    {
+      "path": "Krack-project/Krack_Attack_Report.pdf",
+      "source_sha256": "5c3bd0b457a8eeb620991ce7afd5c0f8cdb5efc3abecb809ef738bbe63109e0e",
+      "coverage": "reviewed",
+      "note": "Full extracted text and page-sheet visual review; historical evidence"
+    },
+    {
+      "path": "Krack-project/screenshots/Wireshark_Message3_capture.jpeg",
+      "source_sha256": "dada3dea23818e92ca952020b0b23fcdfa681645402d897c67c8060995ed2dd3",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "Krack-project/screenshots/script_output.jpeg",
+      "source_sha256": "350d9361e3e63c653c3fa8d19cb3638edda38d72943c5c0dd88e61e170dce5a3",
+      "coverage": "reviewed",
+      "note": "Historical image visually inspected"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "ff6fd4942f2e4c7bca0e924f3add0b0a76da37c66fa83bae959fd410a0dd8e1f",
+      "coverage": "reviewed",
+      "note": "Full text read and relevant baseline behavior probed with network mocked"
+    }
+  ]
+}

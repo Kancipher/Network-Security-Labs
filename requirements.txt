@@ -1,0 +1,2 @@
+# Version used for the recorded offline verification; not a security certification.
+scapy==2.7.0
