@@ -1,0 +1,2 @@
+Offline example: id=1234, destination_port=42000, answer=192.168.1.10
+Synthetic packet construction only; no resolver or DNSSEC test was run.

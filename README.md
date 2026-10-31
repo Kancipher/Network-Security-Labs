@@ -1,185 +1,75 @@
-# Network Security Labs: DNS and Wi-Fi Evidence
+# Network Security Labs — DNS and Wi-Fi
 
-A three-person network-security course project investigating DNS cache poisoning,
-DNSSEC validation, rogue Wi-Fi access points, and WPA2 key reinstallation testing.
-The repository combines a small Python/Scapy DNS implementation with historical
-reports, configuration files, screenshots, and packet captures.
+Explore DNS response handling and Wi-Fi security evidence through Python/Scapy tests, reproducible offline demos, and packet-capture analysis.
 
-**Current verification:** 18 offline tests pass; the declared Scapy dependency has no known advisory in the recorded scan. The two supplied Ethernet captures
-were analyzed locally. Live DNS/Wi-Fi experiments were not rerun. The KRACK
-screenshots do not establish the report's stronger claim of confirmed nonce reuse.
+[Demo](docs/DEMO.md) · [Quick start](#quick-start) · [Architecture](docs/ARCHITECTURE.md) · [Evidence guide](docs/EVIDENCE.md) · [Tests](docs/TESTING.md)
 
-## Why this project
+This team course project investigates DNS cache poisoning, DNSSEC validation, rogue access points, and WPA2 key reinstallation testing. Its executable core constructs narrowly scoped DNS responses and summarizes historical Ethernet captures. The useful engineering distinction is between creating a packet, observing traffic, and proving a security outcome.
 
-Understanding an attack requires distinguishing packet construction, a protocol
-observation, and a demonstrated security outcome. These labs examine where DNS
-and Wi-Fi trust can fail and what evidence is needed to evaluate a defense.
-The portfolio revision adds deterministic checks and makes those boundaries clear.
+## Key features
 
-## Implemented scope
+- **Strict DNS packet contract:** exact case-insensitive IN/A question matching, expected IPv4 endpoints/UDP port, and rejection of fragments or malformed question counts.
+- **Offline-first execution:** the demo constructs and decodes synthetic packets without capture/send; importing the DNS module does not start capture.
+- **Repeatable capture analysis:** aggregate DNS, DHCP, EAPOL, and TCP-port counts plus SHA-256, without printing addresses, queried names, or payloads.
+- **Meaningful regression tests:** 18 checks cover packet fields after serialization, rejected inputs, import/CLI behavior, mocked live callbacks, and capture handling.
+- **Evidence-aware documentation:** original reports and screenshots are retained, with explicit DNSSEC, radio, and KRACK validation limits.
 
-| Component | What is supplied | Verification status |
-| --- | --- | --- |
-| DNS | Fixed-address Scapy query matching and response construction | Offline packet behavior tested; historical poisoning screenshots reviewed |
-| DNSSEC | Team report and signed-answer screenshot with `ad` flag | Historical evidence; zone files, keys and resolver configuration absent |
-| Evil Twin | hostapd/dnsmasq configuration, report and two Ethernet captures | Captures inspected offline; AP/device behavior not rerun |
-| KRACK | Report and two screenshots using external `krackattacks-scripts` | Repeated Message 3 packets visible; successful key reinstallation not independently established |
+## Quick start
 
-The DNS script now requires an exact, case-insensitive IN/A question, the expected
-IPv4 endpoints and UDP destination port 53. It rejects missing/multiple questions,
-non-query opcodes and fragments. Importing it does not start capture. Running it
-without `--live` constructs a synthetic packet only.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    C["Client: 192.168.1.30"] --> R["Resolver: 192.168.1.20"]
-    R --> A["Authoritative server: 192.168.1.40"]
-    R -. "Observed query on isolated network" .-> L["Scapy lab host: 192.168.1.10"]
-    L -. "Constructed response" .-> R
-```
-
-This diagram describes the historical DNS lab, not an automatically provisioned
-network. The pure `build_response()` function can be exercised without these VMs.
-For Wi-Fi, hostapd provides the WPA2-PSK/CCMP AP; dnsmasq provides DHCP/DNS;
-Wireshark/tcpdump were used for historical capture. KRACK testing used the external
-researcher's tool, not a locally implemented WPA2 exploit.
-
-## Technologies
-
-| Technology | Role |
-| --- | --- |
-| Python 3.12 / Scapy 2.7.0 | Packet construction, decoding and offline regression tests |
-| BIND 9 / `dig` | Historical authoritative/resolver and DNSSEC lab |
-| hostapd / dnsmasq | Historical AP and DHCP/DNS configuration |
-| Wireshark / tcpdump | Historical packet collection and inspection |
-| `unittest` / GitHub Actions | Automated offline checks |
-
-Scapy is pinned to the version executed during this review. Historical VM/package
-versions are not completely recorded; the DNSSEC screenshot shows a `dig` 9.18.39
-Ubuntu package, which does not establish the versions of every BIND server.
-
-## Run the offline demonstration
-
-From the repository root, with Python 3.12:
+From the repository root, using Python **3.12**:
 
 ```bash
 python3 -m venv .venv
-# Linux/macOS
 source .venv/bin/activate
-# Windows PowerShell alternative: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python tools/offline.py demo
 python tools/offline.py test
 ```
 
-Observed demo output:
+Windows activation and capture-analysis commands are in [setup](docs/SETUP.md). No VM network, radio adapter, root privileges, or live traffic is needed for this offline path.
+
+Actual demo output, reproduced **30 October 2026**:
 
 ```text
 Offline example: id=1234, destination_port=42000, answer=192.168.1.10
 Synthetic packet construction only; no resolver or DNSSEC test was run.
 ```
 
-The offline runner disables Scapy's interface/route discovery during import. It
-supports byte/file operations in environments where even Netlink sockets are denied.
-It offers no live mode and does not change the host's network configuration.
+[Reproduce the demonstration and capture analysis](docs/DEMO.md).
 
-## Inspect supplied evidence
+## Lab scope and evidence
 
-```bash
-python tools/offline.py capture \
-  EvilTwin-project/Wireshark/evil-twin-demo.pcap \
-  EvilTwin-project/Wireshark/evil-twin-lab-capture.pcap
-```
+| Area | Supplied implementation/material | What is verified |
+| --- | --- | --- |
+| DNS | Fixed-scope Scapy response builder and historical screenshots/report | Offline packet behavior; historical cache observations remain historical |
+| DNSSEC | Team report and signed-answer screenshot | Historical evidence only; zone files, signing material, and resolver/trust configuration are absent |
+| Evil Twin | hostapd/dnsmasq templates and two Ethernet captures | Both files decoded offline; 1,367 and 421 packets, with matching recorded hashes/counts |
+| KRACK | Report/screenshots from an external research toolkit | Repeated Message 3 observation; successful key reinstallation/nonce reuse is not independently established |
 
-| Capture | Packets | UDP DNS queries / replies | DHCP packets | TCP port 80 packets |
-| --- | ---: | ---: | ---: | ---: |
-| `evil-twin-demo.pcap` | 1,367 | 541 / 519 | 21 | 76 |
-| `evil-twin-lab-capture.pcap` | 421 | 148 / 148 | 0 | 113 |
+The captures use Ethernet linktype 1 and contain **zero EAPOL packets**. They cannot establish a WPA2 radio handshake or KRACK outcome. Counts refer to packets, not unique transactions, devices, or people. [Claim-to-evidence guide](docs/EVIDENCE.md).
 
-Counts are packets, not unique transactions, sessions, requests, people or devices.
-Both captures use Ethernet linktype 1 and contain no EAPOL packets. They cannot
-establish a WPA2 radio handshake or KRACK key reinstallation. The summarizer emits
-aggregate counts and a SHA-256, without DNS names, IP/MAC addresses or payloads.
-See [capture-summary.json](docs/capture-summary.json) and [validation](docs/VALIDATION.md).
+## Technologies and architecture
 
-## Security design and limitations
+| Technology | Role |
+| --- | --- |
+| Python 3.12, Scapy 2.7.0 | Packet construction, byte round-trips, capture decoding, and offline runner |
+| unittest, GitHub Actions, pip-audit | Regression tests, compilation checks, and known-advisory scanning |
+| BIND 9, `dig` | Historical DNS/DNSSEC lab; complete configuration is not supplied |
+| hostapd, dnsmasq | Historical WPA2-PSK/CCMP AP and DHCP/DNS configuration templates |
+| Wireshark, tcpdump | Historical packet collection and inspection |
 
-- This is an isolated educational lab, not a production DNS service or a scanner.
-  No authentication service, cloud deployment or compliance certification is implemented.
-- DNSSEC authenticates DNS data through a valid trust path. Enabling a setting or
-  receiving an RRSIG alone is not enough. The private historical zone requires its
-  own valid trust anchor; bogus data may lead to SERVFAIL rather than a correct answer.
-- A WPA2-PSK rogue AP needs compatible authentication, including the shared key.
-  Sharing an SSID alone does not guarantee a client connects. Control of an AP does
-  not imply decryption of HTTPS application content.
-- Repeated handshake Message 3 packets can be normal retransmissions. Proving
-  key reinstallation requires appropriate client/tool/packet evidence beyond a
-  changed BSSID or the screenshot supplied here.
-- The historical `.local` zone is retained to match the submitted evidence. It can
-  conflict with multicast DNS and is not a recommended new unicast lab namespace.
-- The embedded Wi-Fi passphrase was removed from the configuration and redacted
-  from PDF page 3 of the portfolio report copy. The original upload is unchanged.
-  If reused anywhere, the owner must rotate it; no credential was tested.
-- Captures and reports retain historical device identifiers and browsing metadata.
-  Keep a newly imported repository private until publication rights and privacy
-  have been checked; the aggregate summary is preferable for a public demonstration.
+[`tools/offline.py`](tools/offline.py) runs the demo/tests or calls the capture summarizer. The DNS response builder is separate from live I/O, so its behavior can be tested without the historical VMs. [Component map, packet contract, and topology](docs/ARCHITECTURE.md).
 
-## Live lab boundary
+## Validation and limits
 
-Read [LAB_NOTES.md](docs/LAB_NOTES.md) first. The original BIND setup files,
-signing material and enable/disable scripts are missing, so this checkout cannot
-rebuild the complete DNS experiment. Do not disable DNSSEC on a normal resolver.
+On **30 October 2026**, all **18 offline tests passed**, the demo and compilation checks passed, and both complete capture summaries matched the recorded evidence. A fresh pip-audit scan found no known advisory for the pinned Scapy dependency. [Commands, scope, and dated results](docs/TESTING.md).
 
-The existing fixed-scope live DNS entry point remains available only for an already
-prepared, authorized isolated VM network:
+No live DNS/Wi-Fi experiment was rerun. The missing BIND setup prevents a complete DNSSEC reproduction. A shared SSID does not by itself establish WPA2 authentication, AP control does not decrypt HTTPS, and handshake retransmission alone does not prove key reinstallation. [Evidence interpretation](docs/EVIDENCE.md) · [Live-lab prerequisites and cleanup boundaries](docs/LAB_NOTES.md).
 
-```bash
-sudo .venv/bin/python DNS-project/attack_script.py --live --interface eth0 --timeout 60
-```
+## Documentation and team
 
-Select the actual isolated interface and verify the route to the lab resolver;
-Scapy's layer-3 send uses the host routing table. A private IP address is not proof
-of isolation. The script does not configure BIND, routing, DNSSEC, bridges or NAT.
-No live operation was executed in this review.
+[Setup](docs/SETUP.md) · [Architecture](docs/ARCHITECTURE.md) · [Demo](docs/DEMO.md) · [Evidence](docs/EVIDENCE.md) · [Testing](docs/TESTING.md) · [Technical review](docs/REVIEW.md)
 
-For hostapd, copy `EvilTwin-project/Setup/hostapd.conf` to an ignored
-`hostapd.local.conf` and set the actual regulatory country, lab interface and a
-unique local-only `wpa_passphrase`. The tracked file intentionally lacks the key
-and country setting; it is a template, not a complete runnable AP configuration.
-The DHCP configuration remains bound to the historical lab interface and subnet.
+Team: **Omar Ganna, Ahmed Abdeen, Mohamed Mansour**. The reports date to May 14, 2026. This standalone portfolio copy preserves the relationship to `Kancipher/Netsec-Project`, a fork of `AhmedAbdeen7/Netsec-Project`. Repository imports do not establish sole authorship; later tests/tooling were prepared with AI assistance. [Provenance, source inventory, and licensing](docs/PROVENANCE.md).
 
-## Evidence and attribution
-
-Team: **Omar Ganna, Ahmed Abdeen, Mohamed Mansour**. Reports date to May 14, 2026.
-History associates Omar's account with DNS/Evil Twin file imports and README work,
-and Ahmed's account with KRACK additions. Imports do not establish sole authorship.
-[PROVENANCE.md](docs/PROVENANCE.md) records the baseline, upstream tooling,
-redaction and uncertainty. No license has been assigned to collaborators' work.
-
-Historical DNS example (not regenerated during this review):
-
-![Historical resolver cache containing the lab answer](DNS-project/screenshots/poisonedCache.png)
-
-Reports: [DNS](DNS-project/DNS_report.pdf),
-[Evil Twin, credential-redacted portfolio copy](EvilTwin-project/Eviltwin_report.pdf),
-[KRACK](Krack-project/Krack_Attack_Report.pdf).
-Read the [review corrections](docs/REVIEW.md) alongside the historical conclusions.
-
-## Development and next steps
-
-Run `python tools/offline.py test` and `python -m compileall -q DNS-project tools tests`
-before proposing changes. Keep new observations separate from historical evidence;
-never record real credentials in fixtures or captures. The configured workflow runs
-these offline checks and a known-advisory dependency audit with read-only repository permissions. For hosted results, inspect the latest GitHub Actions run on the review branch.
-
-Highest-value follow-ups are recovering sanitized BIND configurations, recording a
-complete isolated DNSSEC reproduction, and rerunning the KRACK client test with
-full logs, exact versions and an appropriate positive/negative comparison. Keep
-original reports intact and record any corrections separately.
-
-References: [BIND DNSSEC guide](https://bind9.readthedocs.io/en/stable/dnssec-guide.html),
-[Scapy documentation](https://scapy.readthedocs.io/),
-[original KRACK research](https://www.krackattacks.com/),
-[upstream client-test toolkit](https://github.com/vanhoefm/krackattacks-scripts).
+Historical captures/reports retain device identifiers and browsing metadata. This copy remains private pending privacy and publication-rights review. No license has been assigned. Use branches/PRs, keep new credentials and private telemetry out of commits, and distinguish newly executed results from historical observations.
